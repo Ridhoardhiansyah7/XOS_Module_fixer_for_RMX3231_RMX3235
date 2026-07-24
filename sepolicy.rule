@@ -1,0 +1,50 @@
+# 1. FIX UNISOC RADIO HARDWARE & CORE DAEMON
+allow radio default_android_service service_manager find
+allow radio default_android_service service_manager add
+
+allow srmi_proxyd vendor_radio_prop file read
+allow srmi_proxyd vendor_radio_prop file open
+allow srmi_proxyd vendor_radio_prop file getattr
+allow srmi_proxyd vendor_radio_prop file map
+
+# 2. FIX RILD & NVITEMD (IMEI / SIM Path)
+allow rild block_device blk_file read
+allow rild block_device blk_file open
+allow rild sblock_device blk_file read
+allow rild sblock_device blk_file open
+allow rild radio_device chr_file read
+allow rild radio_device chr_file open
+
+allow vendor_rild block_device blk_file read
+allow vendor_rild block_device blk_file open
+allow vendor_rild sblock_device blk_file read
+allow vendor_rild sblock_device blk_file open
+allow vendor_rild radio_device chr_file read
+allow vendor_rild radio_device chr_file open
+allow vendor_rild vendor_radio_prop property_service set
+
+allow nvitemd block_device blk_file read
+allow nvitemd block_device blk_file open
+allow nvitemd nvitemd_device chr_file read
+allow nvitemd nvitemd_device chr_file open
+
+allow vendor_nvitemd block_device blk_file read
+allow vendor_nvitemd block_device blk_file open
+
+# 3. FIX MODEM CONTROL & BOOT CTRL
+allow hal_bootctrl_default gsi_metadata_file dir search
+allow vendor_init default_prop property_service set
+
+allow modem_control sblock_device blk_file read
+allow modem_control sblock_device blk_file write
+allow modem_control sblock_device blk_file open
+allow modem_control sblock_device blk_file ioctl
+allow modem_control modem_control_device chr_file read
+allow modem_control modem_control_device chr_file write
+allow modem_control modem_control_device chr_file open
+allow modem_control modem_control_device chr_file ioctl
+
+allow vendor_modem_control sblock_device blk_file read
+allow vendor_modem_control sblock_device blk_file write
+allow vendor_modem_control sblock_device blk_file open
+allow vendor_modem_control sblock_device blk_file ioctl
