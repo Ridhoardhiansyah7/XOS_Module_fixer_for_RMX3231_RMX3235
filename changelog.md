@@ -4,6 +4,8 @@
 
 \### Fixes
 
+\- Reduce overheating caused by SELinux
+
 \- Bluetooth crash
 
 \- Rill crash
