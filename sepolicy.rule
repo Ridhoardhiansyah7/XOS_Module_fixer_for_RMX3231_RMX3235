@@ -49,23 +49,57 @@ allow vendor_modem_control sblock_device blk_file write
 allow vendor_modem_control sblock_device blk_file open
 allow vendor_modem_control sblock_device blk_file ioctl
 
-# --- 4. TETHERING, TRANFS, YLOG, ETC ---
-allow system_server default_prop property_service set
-allow system_app default_prop property_service set
+# --- 4. FIX NETWORK CONTROL  ---
+allow sprd_networkcontrol servicemanager binder call
+allow sprd_networkcontrol servicemanager binder transfer
+
+# --- 5. FIX TETHERING / HOTSPOT BPF ---
+allow radio prod_file dir search
+allow network_stack fs_bpf file read
+allow network_stack fs_bpf file write
+allow network_stack fs_bpf file open
 allow flags_health_check default_prop property_service set
 allow flags_health_check device_config_tethering_prop file open
 allow flags_health_check device_config_tethering_prop file read
 allow init device_config_tethering_prop property_service set
 
-allow gmscore_app traced_producer_socket sock_file write
-allow gmscore_app traced unix_stream_socket connectto
+# --- 6. FIX SRMI  ---
+allow system_app hal_srmi_hwservice hwservice_manager find
+allow system_app hal_srmi_default binder call
+allow system_app vendor_sysfs_srmi file read
+allow system_app vendor_sysfs_srmi file write
+allow system_app vendor_sysfs_srmi file open
+allow system_app vendor_sysfs_srmi file getattr
 
+allow system_app srmi_service service_manager add
+allow system_app srmi_service service_manager find
+allow srmi_proxyd vendor_radio_prop file read
+allow srmi_proxyd vendor_radio_prop file open
+allow srmi_proxyd vendor_radio_prop file getattr
+allow srmi_proxyd vendor_radio_prop file map
+
+allow srmi_proxyd srmi_proxyd capability dac_override
+allow srmi_proxyd srmi_proxyd capability dac_read_search
+
+allow srmi_proxyd spipe_device chr_file read
+allow srmi_proxyd spipe_device chr_file open
+allow srmi_proxyd spipe_device chr_file write
+allow srmi_proxyd spipe_device chr_file ioctl
+
+# --- 7. SYSTEMSERVER_SYSTEMAPP,GMS, GMS --- 
+allow system_server default_prop property_service set
+allow system_app default_prop property_service set
 allow system_app unlabeled dir getattr
 allow system_app unlabeled dir search
 allow system_app unlabeled file getattr
 allow system_app unlabeled file open
 allow system_app unlabeled file read
 
+allow gmscore_app traced_producer_socket sock_file write
+allow gmscore_app traced unix_stream_socket connectto
+allow audioserver default_prop property_service set
+
+# --- 8. FIX LOGGING ---
 allow ylog ylog_file dir search
 allow ylog ylog_exec file execute_no_trans
 allow ylog system_ext_file file execute_no_trans
@@ -94,20 +128,41 @@ allow slogmodem servicemanager binder call
 allow slogmodem hwservicemanager binder call
 allow slogmodem slogmodem_config_file dir write
 allow slogmodem slogmodem_config_file dir search
-allow radio prod_file dir search
+allow slogmodem proc_cmdline file read
+allow slogmodem proc_cmdline file open
+allow slogmodem proc_cmdline file getattr
+allow slogmodem vendor_radio_prop file read
+allow slogmodem vendor_radio_prop file open
+allow slogmodem vendor_radio_prop file getattr
+allow slogmodem vendor_radio_prop file map
+allow slogmodem ylog_file dir search
+allow slogmodem ylog_file dir read
+allow slogmodem ylog_file dir open
+allow slogmodem slogmodem netlink_kobject_uevent_socket create
+allow slogmodem slogmodem netlink_kobject_uevent_socket bind
+allow slogmodem slogmodem netlink_kobject_uevent_socket read
+allow slogmodem slogmodem netlink_kobject_uevent_socket setopt
 
-allow system_server vendor_camera_prop file read
+# --- 9. FIX MEMTRACK ---
 allow hal_memtrack_default proc file open
 allow hal_memtrack_default proc file read
 allow hal_memtrack_default proc file getattr
 
-# --- 5. LINKTURBONATIVE & ADDITIONAL FIXES ---
+# --- 10. LINKTURBONATIVE & KEYSTORE ---
 allow linkturbonative servicemanager binder call
 allow linkturbonative servicemanager binder transfer
 allow keystore unlabeled dir search
 
-# --- 6. Camera props ---
+# --- 11. Camera props ---
 allow system_server vendor_camera_prop file open
 allow system_server vendor_camera_prop file read
 allow system_server vendor_camera_prop file getattr
 allow system_server vendor_camera_prop file map
+
+# --- 12. FIX TRANS FUSIMEM (VirtualMemory/swap) ---
+allow toolbox zram_block_device blk_file read
+allow toolbox zram_block_device blk_file write
+allow toolbox zram_block_device blk_file open
+allow toolbox zram_block_device blk_file ioctl
+
+

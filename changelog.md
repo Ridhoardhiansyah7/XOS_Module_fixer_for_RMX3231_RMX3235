@@ -4,6 +4,10 @@
 
 \### Fixes
 
+\- Trans FusiMem
+
+\- SRMI crash
+
 \- Reduce overheating caused by SELinux
 
 \- Bluetooth crash

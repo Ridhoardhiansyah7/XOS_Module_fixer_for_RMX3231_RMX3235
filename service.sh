@@ -5,6 +5,12 @@ while [ "$(getprop sys.boot_completed)" != "1" ]; do
 done
 sleep 2
 
+# fix srmi
+ln -s /dev/spipe_lte7 /dev/spipe_lte15
+chmod 0660 /dev/spipe_lte15
+chown radio:radio /dev/spipe_lte15
+
+# fix brightness
 # common unisoc brightness node
 NODE_BRIGHTNESS="/sys/class/backlight/sprd_backlight/brightness"
 NODE_MAX_BRIGHTNESS="/sys/class/backlight/sprd_backlight/max_brightness"
