@@ -1,7 +1,7 @@
 id=Narzo_50I
 name=C11.2021.Narzo.50I.X6525.port.rom.issue.fixer
-version=v2
-versionCode=2
+version=v3
+versionCode=3
 author=Aflahal
 description=Fixed ril, brightness, overheating and others isues on X6525 rom in this device
 updateJson=https://raw.githubusercontent.com/Ridhoardhiansyah7/XOS_Module_fixer_for_RMX3231_RMX3235/master/update.json
