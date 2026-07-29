@@ -2,11 +2,6 @@
 allow radio default_android_service service_manager find
 allow radio default_android_service service_manager add
 
-allow srmi_proxyd vendor_radio_prop file read
-allow srmi_proxyd vendor_radio_prop file open
-allow srmi_proxyd vendor_radio_prop file getattr
-allow srmi_proxyd vendor_radio_prop file map
-
 # --- 2. RILD & NVITEMD (IMEI / SIM Path) ---
 allow rild block_device blk_file read
 allow rild block_device blk_file open
